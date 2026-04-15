@@ -1,0 +1,10 @@
+bin/
+*.sig
+*.sha3-256
+signing-key.pem
+audit.jsonl
+/vendor/
+*.env
+*.pem
+*.key
+!configs/*.yaml

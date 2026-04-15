@@ -1,0 +1,11 @@
+# qplex-porter Agent Configuration
+
+hub_addr: "https://hub.internal:19443"
+agent_id: "agent-01"
+health_addr: ":19191"
+heartbeat_interval: 30s
+
+tls:
+  cert: "/etc/qplex-porter/tls/agent.crt"
+  key:  "/etc/qplex-porter/tls/agent.key"
+  ca:   "/etc/qplex-porter/tls/hub-ca.crt"

@@ -1,0 +1,18 @@
+{
+  "defaultAction": "SCMP_ACT_ERRNO",
+  "architectures": ["SCMP_ARCH_X86_64", "SCMP_ARCH_AARCH64"],
+  "syscalls": [
+    {
+      "names": [
+        "read", "write", "close", "fstat", "mmap", "mprotect", "munmap",
+        "brk", "rt_sigaction", "rt_sigprocmask", "rt_sigreturn",
+        "exit", "exit_group", "futex", "getrandom",
+        "openat", "newfstatat", "lseek", "pread64",
+        "clock_gettime", "gettid", "getpid",
+        "epoll_create1", "epoll_ctl", "epoll_wait",
+        "sched_yield", "nanosleep"
+      ],
+      "action": "SCMP_ACT_ALLOW"
+    }
+  ]
+}

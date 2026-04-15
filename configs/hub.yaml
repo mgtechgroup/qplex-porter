@@ -1,0 +1,48 @@
+# qplex-porter Hub Configuration
+# All sensitive values (keys, secrets) are loaded from the enclave / TPM —
+# never stored in this file.
+
+listen_addr: ":19443"      # Management API (TLS in production)
+metrics_addr: ":19090"     # Prometheus /metrics endpoint
+audit_log: "/var/log/qplex-porter/audit.jsonl"
+seccomp_profile: "/etc/qplex-porter/seccomp/enclave.json"
+
+# etcd cluster for distributed state
+etcd:
+  endpoints:
+    - "https://etcd-1.internal:2379"
+    - "https://etcd-2.internal:2379"
+    - "https://etcd-3.internal:2379"
+  tls_cert: "/etc/qplex-porter/tls/etcd-client.crt"
+  tls_key:  "/etc/qplex-porter/tls/etcd-client.key"
+  tls_ca:   "/etc/qplex-porter/tls/etcd-ca.crt"
+
+# Port multiplexer — multiple services sharing the same external port
+ports:
+  - external_port: 80
+    protocol: http
+    services:
+      - name: web-app
+        match_host: "app.example.com"
+        backend_ip: "127.0.0.1"
+        backend_port: 13001
+      - name: api-gateway
+        match_host: "api.example.com"
+        backend_ip: "127.0.0.1"
+        backend_port: 13002
+      - name: admin
+        match_host: "admin.example.com"
+        backend_ip: "127.0.0.1"
+        backend_port: 13003
+
+  - external_port: 443
+    protocol: https
+    services:
+      - name: web-app-tls
+        match_host: "app.example.com"
+        backend_ip: "127.0.0.1"
+        backend_port: 13001
+      - name: api-tls
+        match_host: "api.example.com"
+        backend_ip: "127.0.0.1"
+        backend_port: 13002
